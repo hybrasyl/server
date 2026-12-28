@@ -423,10 +423,10 @@ internal static class NumberCruncher
         return modifiers;
     }
 
-    public static long Modify(double val, double intensity)
+    public static double Modify(double val, double intensity)
     {
-        if (intensity == 0) return (long) val;
-        return (long) (val * intensity);
+        if (intensity == 0) return val;
+        return val * intensity;
     }
 
     public static StatInfo CalculateStatusModifiers(Castable castable, double intensity, StatModifiers effect,
@@ -435,20 +435,20 @@ internal static class NumberCruncher
         if (effect is null) return new StatInfo();
         var modifiers = new StatInfo
         {
-            DeltaHp = Modify(_evalFormula(effect.CurrentHp, castable, target, source), intensity),
+            DeltaHp = (long) Modify(_evalFormula(effect.CurrentHp, castable, target, source), intensity),
             DeltaMp = (long) _evalFormula(effect.CurrentMp, castable, target, source),
-            BonusHp = Modify(_evalFormula(effect.BonusHp, castable, target, source), intensity),
-            BonusMp = Modify(_evalFormula(effect.BonusMp, castable, target, source), intensity),
-            BonusStr = Modify(_evalFormula(effect.BonusStr, castable, target, source), intensity),
-            BonusInt = Modify(_evalFormula(effect.BonusInt, castable, target, source), intensity),
-            BonusWis = Modify(_evalFormula(effect.BonusWis, castable, target, source), intensity),
-            BonusCon = Modify(_evalFormula(effect.BonusCon, castable, target, source), intensity),
-            BonusDex = Modify(_evalFormula(effect.BonusDex, castable, target, source), intensity),
+            BonusHp = (long) Modify(_evalFormula(effect.BonusHp, castable, target, source), intensity),
+            BonusMp = (long) Modify(_evalFormula(effect.BonusMp, castable, target, source), intensity),
+            BonusStr = (long) Modify(_evalFormula(effect.BonusStr, castable, target, source), intensity),
+            BonusInt = (long) Modify(_evalFormula(effect.BonusInt, castable, target, source), intensity),
+            BonusWis = (long) Modify(_evalFormula(effect.BonusWis, castable, target, source), intensity),
+            BonusCon = (long) Modify(_evalFormula(effect.BonusCon, castable, target, source), intensity),
+            BonusDex = (long) Modify(_evalFormula(effect.BonusDex, castable, target, source), intensity),
             BonusCrit = Modify(_evalFormula(effect.BonusCrit, castable, target, source), intensity),
             BonusMagicCrit = Modify(_evalFormula(effect.BonusMagicCrit, castable, target, source), intensity),
             BonusDmg = Modify(_evalFormula(effect.BonusDmg, castable, target, source), intensity),
             BonusHit = Modify(_evalFormula(effect.BonusHit, castable, target, source), intensity),
-            BonusAc = Modify(_evalFormula(effect.BonusAc, castable, target, source), intensity),
+            BonusAc = (long) Modify(_evalFormula(effect.BonusAc, castable, target, source), intensity),
             BonusMr = Modify(_evalFormula(effect.BonusMr, castable, target, source), intensity),
             BonusRegen = Modify(_evalFormula(effect.BonusRegen, castable, target, source), intensity),
             BonusInboundDamageModifier =
