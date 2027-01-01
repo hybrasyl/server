@@ -420,7 +420,7 @@ public static class Game
             Log.Fatal("This may be the first time you've run the server. If so, please take a look");
             Log.Fatal("at the server documentation at github.com/hybrasyl/server.");
             Log.Fatal("It is recommended you look at the example config.xml in the community database");
-            Log.Fatal("which can be found at github.com/hybrasyl/ceridwen .");
+            Log.Fatal("which can be found at github.com/hybrasyl/suibhne .");
             Log.Fatal(
                 "Hybrasyl cannot start without a readable world data directory, so it will automatically close in 10 seconds.");
             Thread.Sleep(10000);
@@ -473,7 +473,7 @@ public static class Game
             Log.Fatal("A server configuration file was not found or could not be loaded.");
             Log.Fatal("Please take a look at the server documentation at github.com/hybrasyl/server.");
             Log.Fatal("It is recommended that you look at the example config.xml in the community database");
-            Log.Fatal("which can be found at github.com/hybrasyl/ceridwen .");
+            Log.Fatal("which can be found at github.com/hybrasyl/suibhne .");
 
             if (string.IsNullOrEmpty(startupConfig.ConfigFile))
             {
@@ -498,7 +498,7 @@ public static class Game
             Log.Fatal("A localization file could not found or could not be loaded.");
             Log.Fatal("Please take a look at the server documentation at github.com/hybrasyl/server.");
             Log.Fatal("We also recommend you look at the example config.xml in the community database");
-            Log.Fatal("which can be found at github.com/hybrasyl/ceridwen .");
+            Log.Fatal("which can be found at github.com/hybrasyl/suibhne .");
             Log.Fatal(
                 "We are currently looking in:\n{RootPath}{DirectorySeparator}localizations for a config file.", manager.RootPath, Path.DirectorySeparatorChar);
             if (loadResult.ErrorCount > 0)

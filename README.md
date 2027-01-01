@@ -3,7 +3,7 @@
 [![Project website](https://img.shields.io/badge/-Project%20Website-blue?style=plastic)](http://hybrasyl.com/) 
 [![Bug Tracker](https://img.shields.io/badge/-Bug%20Tracker-blue?style=plastic)](https://www.hybrasyl.com/bugs/) 
 [![Server](https://img.shields.io/badge/-Server-blue?style=plastic)](https://github.com/hybrasyl/server)
-[![Public World Data](https://img.shields.io/badge/-Public%20World%20Data-blue?style=plastic)](https://github.com/hybrasyl/ceridwen/)
+[![Public World Data](https://img.shields.io/badge/-Public%20World%20Data-blue?style=plastic)](https://github.com/hybrasyl/suibhne/)
 [![Road Map](https://img.shields.io/badge/-Road%20Map-blue?style=plastic)](https://hybrasyl.github.io/cernunnos/)
 
 **Welcome to Project Hybrasyl!**
@@ -106,8 +106,7 @@ Docker Desktop or Kubernetes, or use `docker-compose`.
    
    `docker-compose up`
 
-   This will download Valkey, Ceridwen (our public getting-started XML
-   repository) and Hybrasyl's GHCR image. You'll be able to login to it
+   This will download Valkey, Ceridwen (our public test world) and Hybrasyl's GHCR image. You'll be able to login to it
    immediately using Spark or another launcher.
 
 ## Running Hybrasyl
@@ -203,7 +202,7 @@ the world.
   
 * Try typing `/item Stick` when you log in to add a stick to your inventory. 
   You can add any item that is a valid Item XML file in `xml/items` in your
-  `world` directory (you did use [ceridwen](https://github.com/hybrasyl/ceridwen) to start, right?)
+  `world` directory (you did use [suibhne](https://github.com/hybrasyl/suibhne) to start, right?)
   
 * You can learn skills and spells by using `/spell`, for instance, `/spell Assail`.
   
