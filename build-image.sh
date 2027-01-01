@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Pull latest data from ceridwen
+# Pull latest data from suibhne
 git submodule update --init --recursive
 
 # Build server

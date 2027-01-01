@@ -43,7 +43,7 @@ the server. docker-compose uses this in particular. -->
            docker-compose generates all of these into the world volume on first
            run, including a hybctl client certificate; the CA key is created in
            the throwaway container and never written to the volume, so adding
-           another operator later means regenerating. Otherwise, by hand --
+           another operator later means regenerating. Otherwise, by hand:
            a CA, a server cert, and one client cert per operator:
 
              openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -sha256 \
@@ -60,11 +60,13 @@ the server. docker-compose uses this in particular. -->
              openssl x509 -req -in hybctl.csr -CA grpc-chain.pem -CAkey grpc-ca-key.pem \
                -CAcreateserial -days 365 -sha256 -out hybctl-cert.pem
 
-           Then: hybctl --tls --cacert grpc-chain.pem --cert hybctl-cert.pem --key hybctl-key.pem
+           Then run hybctl with its long options tls, cacert (grpc-chain.pem),
+           cert (hybctl-cert.pem) and key (hybctl-key.pem). XML does not allow
+           two hyphens in a comment, so the options are not written out here.
 
            Keep grpc-ca-key.pem off the server; anyone holding it can mint an
            administrator. For local development only, HYBRASYL_GRPC_INSECURE=1
-           binds this endpoint in plaintext with no caller authentication -- it
+           binds this endpoint in plaintext with no caller authentication; it
            is an environment variable rather than a setting here precisely so it
            cannot be copied to another machine along with this file.
       -->
